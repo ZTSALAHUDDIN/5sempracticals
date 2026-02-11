@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Squares and Cubes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: #e8f0f7;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 50%;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 18px;
+    }
+    th {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+    }
+    tr:nth-child(even) {
+      background-color: #fef6f6;
+    }
+    tr:hover {
+      background-color: #ffe6e6;
+      transition: background 0.3s;
+    }
+    td {
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <h2>Squares and Cubes from 0 to 10</h2>
+  <table id="squaresCubesTable">
+    <tr>
+      <th>Number</th>
+      <th>Square</th>
+      <th>Cube</th>
+    </tr>
+  </table>
+
+  <script>
+    const table = document.getElementById('squaresCubesTable');
+    for (let i = 0; i <= 10; i++) {
+      const row = table.insertRow();
+      row.insertCell(0).textContent = i;
+      row.insertCell(1).textContent = i * i;
+      row.insertCell(2).textContent = i * i * i;
+    }
+  </script>
+</body>
+</html>

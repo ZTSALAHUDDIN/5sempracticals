@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #6b2273;
+        }
+        form {
+            width: 50%;
+            margin: auto;
+            background-color: #c08db5;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .gender, .hobbies {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        input[type="submit"] {
+            background-color: #300130;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        input[type="submit"]:hover {
+            background-color: #644f03;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form action="#" method="post">
+    <label for="fname">Full Name:</label>
+    <input type="text" id="fname" name="fullname" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Mobile Number:</label>
+    <input type="tel" id="phone" name="phone" maxlength="10" required>
+
+    <label>Gender:</label>
+    <div class="gender">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+    </div>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob">
+
+    <label for="course">Select Course:</label>
+    <select id="course" name="course">
+        <option value="">--Select--</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="BCA">BCA</option>
+        <option value="MCA">MCA</option>
+        <option value="MBA">MBA</option>
+    </select>
+
+    <label>Hobbies:</label>
+    <div class="hobbies">
+        <label><input type="checkbox" name="hobbies" value="Reading"> Reading</label>
+        <label><input type="checkbox" name="hobbies" value="Music"> Music</label>
+        <label><input type="checkbox" name="hobbies" value="Sports"> Sports</label>
+    </div>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="4" placeholder="Enter your address..."></textarea>
+
+    <input type="submit" value="Register">
+</form>
+
+</body>
+</html>

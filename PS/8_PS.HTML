@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Fields Search</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Header search bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #66a6ff, #89f7fe);
+      padding: 15px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-container {
+      position: relative;
+      width: 400px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0 0;
+      position: absolute;
+      width: 100%;
+      max-height: 250px;
+      overflow-y: auto;
+      border-radius: 12px;
+      background-color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1001;
+    }
+
+    li {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    li:hover {
+      background: linear-gradient(90deg, #66a6ff, #89f7fe);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #ff4081;
+    }
+
+    ul::-webkit-scrollbar {
+      width: 6px;
+    }
+    ul::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 3px;
+    }
+
+    /* Page content to scroll */
+    main {
+      padding-top: 90px; /* space for fixed header */
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 100px 20px 20px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search for tech fields...">
+      <ul id="results"></ul>
+    </div>
+  </header>
+
+  <main>
+    <h1>Welcome to Tech Explorer</h1>
+    <p>Use the search bar at the top to explore different technology fields. This page simulates a modern website layout where the header stays fixed, allowing you to access the search anytime while scrolling through content.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus venenatis felis sed tortor tincidunt, a fermentum ligula pulvinar. Integer imperdiet justo sit amet elit feugiat, nec sagittis nunc fermentum. Sed ut neque id justo ultrices consectetur.</p>
+    <p>Keep scrolling to see that the search bar always remains accessible at the top.</p>
+    <p>More content...</p>
+    <p>More content...</p>
+    <p>More content...</p>
+    <p>More content...</p>
+    <p>More content...</p>
+  </main>
+
+  <script>
+    const techFields = [
+      "Augmented Reality",
+      "Virtual Reality",
+      "Internet of Things (IoT)",
+      "Edge Computing",
+      "Quantum Computing",
+      "Cybersecurity",
+      "Robotics",
+      "3D Printing",
+      "Bioinformatics",
+      "Autonomous Vehicles",
+      "Natural Language Processing",
+      "Deep Learning",
+      "Wearable Technology",
+      "Smart Cities",
+      "Renewable Energy Tech"
+    ];
+
+    const input = document.getElementById("searchInput");
+    const results = document.getElementById("results");
+
+    function showSuggestions(query) {
+      results.innerHTML = '';
+      const filtered = techFields.filter(field => field.toLowerCase().includes(query.toLowerCase()));
+
+      if(filtered.length > 0) {
+        filtered.forEach(item => {
+          const li = document.createElement("li");
+
+          if(query === '') {
+            li.textContent = item;
+          } else {
+            const regex = new RegExp(`(${query})`, "gi");
+            li.innerHTML = item.replace(regex, `<span class="highlight">$1</span>`);
+          }
+
+          li.addEventListener("click", () => {
+            input.value = item;
+            results.style.display = 'none';
+          });
+
+          results.appendChild(li);
+        });
+      } else {
+        const li = document.createElement("li");
+        li.textContent = "No results found";
+        results.appendChild(li);
+      }
+
+      results.style.display = 'block';
+    }
+
+    showSuggestions('');
+
+    input.addEventListener("input", () => {
+      showSuggestions(input.value);
+    });
+
+    document.addEventListener("click", (e) => {
+      if(!document.querySelector(".search-container").contains(e.target)) {
+        results.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Squares and Cubes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      margin: auto;
+      border-collapse: collapse;
+      width: 60%;
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+      font-size: 18px;
+    }
+    th {
+      background-color: #95101f; /* Golden header */
+      color: black;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2; /* Light grey for even rows */
+    }
+    tr:hover {
+      background-color: #dbb0b0; /* Highlight row on hover */
+    }
+  </style>
+</head>
+<body>
+  <h2>Squares and Cubes from 0 to 10</h2>
+  <table>
+    <tr>
+      <th>Number</th>
+      <th>Square</th>
+      <th>Cube</th>
+    </tr>
+    <script>
+      for (let i = 0; i <= 10; i++) {
+        let square = i * i;
+        let cube = i * i * i;
+        document.write("<tr><td>" + i + "</td><td>" + square + "</td><td>" + cube + "</td></tr>");
+      }
+    </script>
+  </table>
+</body>
+</html>

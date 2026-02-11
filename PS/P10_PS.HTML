@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurelia — User Registration</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbf9f6;
+      --ink: #232323;
+      --muted: #6f6f6f;
+      --accent: #c8a97e;  
+      --accent2: #d17b88; 
+      --accent3: #2e6f64; 
+      --card: #fff;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding: 20px;
+    }
+
+    .registration-card{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      max-width: 400px;
+      width: 100%;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .registration-card h2{
+      font-family:"Cormorant Garamond", serif;
+      font-size: 28px;
+      margin: 0;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    form{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label{
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    input{
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(200,169,126,0.3);
+    }
+
+    button{
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--accent3);
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 16px;
+    }
+
+    button:hover{
+      background-color: #24564d;
+    }
+
+    .login-link{
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .login-link a{
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .login-link a:hover{
+      color: var(--accent3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="registration-card">
+    <h2>Create Account</h2>
+    <form id="registrationForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+      </div>
+      <button type="submit">Register</button>
+    </form>
+    <p class="login-link">Already have an account? <a href="#">Login</a></p>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+      }
+
+      if(name === "" || email === "" || password === ""){
+        alert("Please fill all fields.");
+        return;
+      }
+
+      // Registration successful: redirect to P4_ps.html
+      alert(`Registration Successful!\nWelcome, ${name}!`);
+      // Use relative path (place P4_ps.html in same folder)
+      window.location.href = "P4_ps.html";
+    });
+  </script>
+
+</body>
+</html>

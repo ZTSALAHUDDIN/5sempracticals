@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Search Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #966a6a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .search-container {
+      position: relative;
+      width: 400px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid #bf0000;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #007BFF;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+    }
+
+    ul {
+      list-style: none;
+      padding: 12px 20px;
+      margin: 5px 0 0 0;
+      position: absolute;
+      width: 100%;
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    li {
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    li:hover {
+      background-color: #f0f0f0;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #007BFF;
+    }
+
+    ul::-webkit-scrollbar {
+      width: 6px;
+    }
+    ul::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+<span><H1 >TECHNOLOGIES AVAILABLE</H1>
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search for technologies...">
+  <ul id="results"></ul>
+</div>
+
+<script>
+  const keywords = [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "React",
+    "Node.js",
+    "MongoDB",
+    "Python",
+    "Django",
+    "Flutter",
+    "AI",
+    "Machine Learning",
+    "Blockchain",
+    "Web3",
+    "Cloud Computing",
+    "Data Science"
+  ];
+
+  const input = document.getElementById("searchInput");
+  const results = document.getElementById("results");
+
+  // Function to show suggestions
+  function showSuggestions(query) {
+    results.innerHTML = '';
+    const filtered = keywords.filter(word => word.toLowerCase().includes(query.toLowerCase()));
+
+    if(filtered.length > 0) {
+      filtered.forEach(item => {
+        const li = document.createElement("li");
+
+        if(query === '') {
+          li.textContent = item; // show all if input empty
+        } else {
+          const regex = new RegExp(`(${query})`, "gi");
+          li.innerHTML = item.replace(regex, `<span class="highlight">$1</span>`);
+        }
+
+        li.addEventListener("click", () => {
+          input.value = item;
+          results.style.display = 'none';
+        });
+
+        results.appendChild(li);
+      });
+    } else {
+      const li = document.createElement("li");
+      li.textContent = "No results found";
+      results.appendChild(li);
+    }
+
+    results.style.display = 'block';
+  }
+
+  // Initial display of all keywords
+  showSuggestions('');
+
+  input.addEventListener("input", () => {
+    showSuggestions(input.value);
+  });
+
+  document.addEventListener("click", (e) => {
+    if(!document.querySelector(".search-container").contains(e.target)) {
+      results.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

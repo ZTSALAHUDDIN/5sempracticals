@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC&display=swap" rel="stylesheet">
+  <title>Text Growing and Shrinking</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;  
+      align-items: center;    
+
+      /* Background image */
+      background-image: url('IMG_5604.JPG'); 
+      background-size: cover;  
+      background-position: center; 
+      background-repeat: no-repeat; 
+    }
+
+    #text {
+      font-size: 5pt;
+      transition: font-size 0.1s ease;
+      font-weight: bold;
+      font-family: 'Amatic SC', cursive;
+      text-shadow: 2px 2px 5px #000; 
+    }
+  </style>
+</head>
+<body>
+  <div id="text">TEXT GROWING</div>
+
+  <script>
+    const textElement = document.getElementById("text");
+    let fontSize = 5;
+    let growing = true;
+
+    function animateText() {
+      textElement.style.fontSize = fontSize + "pt";
+
+      if (growing) {
+        textElement.innerText = "TEXT GROWING";
+        textElement.style.color = "blue";
+        fontSize += 1;
+        if (fontSize >= 50) {
+          growing = false;
+        }
+      } else {
+        textElement.innerText = "TEXT SHRINKING";
+        textElement.style.color = "red";
+        fontSize -= 1;
+        if (fontSize <= 5) {
+          growing = true;
+        }
+      }
+    }
+
+    setInterval(animateText, 100); // Change every 100ms
+  </script>
+</body>
+</html>

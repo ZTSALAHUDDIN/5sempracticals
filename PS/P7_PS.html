@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Factorial, Fibonacci & Vowel Quiz</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+      padding-top: 50px;
+    }
+    h2 {
+      color: #4caf50;
+    }
+    input[type=number], input[type=text] {
+      padding: 10px;
+      width: 150px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #4caf50;
+      text-align: center;
+      margin: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #388e3c;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Factorial, Fibonacci & Vowel Quiz</h2>
+
+  <p>Enter a number (0-10):</p>
+  <input type="number" id="numInput" min="0" max="10"><br>
+
+  <p>Enter a word:</p>
+  <input type="text" id="wordInput" placeholder="Type a word"><br>
+
+  <button onclick="showResults()">Check Answer</button>
+
+  <div id="result"></div>
+
+  <script>
+    // Function to calculate factorial
+    function factorial(n) {
+      if (n === 0 || n === 1) return 1;
+      let result = 1;
+      for (let i = 2; i <= n; i++) {
+        result *= i;
+      }
+      return result;
+    }
+
+    // Function to calculate Fibonacci
+    function fibonacci(n) {
+      if (n === 0) return 0;
+      if (n === 1) return 1;
+      let a = 0, b = 1, sum;
+      for (let i = 2; i <= n; i++) {
+        sum = a + b;
+        a = b;
+        b = sum;
+      }
+      return b;
+    }
+
+    // Function to find leftmost vowel position
+    function leftmostVowel(word) {
+      const vowels = ['a', 'e', 'i', 'o', 'u'];
+      for (let i = 0; i < word.length; i++) {
+        if (vowels.includes(word[i].toLowerCase())) {
+          return i + 1; // position starts from 1
+        }
+      }
+      return -1; // no vowel found
+    }
+
+    // Function to display results
+    function showResults() {
+      const num = parseInt(document.getElementById("numInput").value);
+      const word = document.getElementById("wordInput").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(num) || num < 0 || num > 10) {
+        resultDiv.innerHTML = "Please enter a valid number between 0 and 10!";
+        return;
+      }
+
+      if (word === "") {
+        resultDiv.innerHTML = "Please enter a word!";
+        return;
+      }
+
+      const fact = factorial(num);
+      const fib = fibonacci(num);
+      const vowelPos = leftmostVowel(word);
+
+      resultDiv.innerHTML = `
+        For number <strong>${num}</strong>:<br>
+        Factorial = <span style="color: #d32f2f;">${fact}</span><br>
+        Fibonacci = <span style="color: #1976d2;">${fib}</span><br><br>
+        For word "<strong>${word}</strong>":<br>
+        Leftmost vowel position = <span style="color: #ff9800;">${vowelPos === -1 ? 'No vowel found' : vowelPos}</span>
+      `;
+    }
+  </script>
+
+</body>
+</html>
